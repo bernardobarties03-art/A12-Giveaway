@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win a Used Samsung Galaxy A12 | BABSERVICESZA Giveaway</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration for Samsung-inspired blues -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        samsung: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#1428a0', // Classic Samsung Deep Blue
+                            600: '#0f1f80',
+                            accent: '#2563eb', // Vibrant Royal Blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle animated gradient background for hero */
+        .hero-gradient {
+            background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(20, 40, 160, 0.35) 0%, transparent 50%),
+                        #0f172a;
+        }
+        /* Smooth accordion transition */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-samsung-500 text-white flex items-center justify-center shadow-md group-hover:bg-blue-600 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                        <path d="M12 18h.01"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 leading-none">BABSERVICESZA</span>
+                    <span class="text-[11px] font-medium text-blue-600 tracking-wide uppercase">Official Giveaway</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#how-to-enter" class="hover:text-blue-600 transition-colors">How to Enter</a>
+                <a href="#banking-details" class="hover:text-blue-600 transition-colors">Banking Details</a>
+                <a href="#terms" class="hover:text-blue-600 transition-colors">Terms</a>
+            </nav>
+
+            <a href="#entry-form" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 rounded-xl shadow-md shadow-blue-600/20 transition-all">
+                Enter Now — R50
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Content Column -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs sm:text-sm font-semibold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Live Draw: 29 December 2026 (23:59 SAST)
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Win a Used <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">Samsung Galaxy A12</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    In great condition, fully tested, and ready for a new owner. Enter today for just <strong class="text-white">R50 per entry</strong>. Multiple entries increase your chances of winning!
+                </p>
+
+                <!-- Countdown Timer -->
+                <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 sm:p-5 max-w-md mx-auto lg:mx-0 shadow-xl">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-3 text-center lg:text-left">Time Remaining Until Draw</p>
+                    <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+                        <div class="bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-700/50">
+                            <span id="days" class="block text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</span>
+                            <span class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Days</span>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-700/50">
+                            <span id="hours" class="block text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</span>
+                            <span class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Hours</span>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-700/50">
+                            <span id="minutes" class="block text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</span>
+                            <span class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Mins</span>
+                        </div>
+                        <div class="bg-slate-900/90 rounded-xl p-2.5 sm:p-3 border border-slate-700/50">
+                            <span id="seconds" class="block text-2xl sm:text-3xl font-extrabold text-blue-400 tabular-nums">00</span>
+                            <span class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Secs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#entry-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-white bg-blue-600 hover:bg-blue-500 active:scale-95 rounded-2xl shadow-lg shadow-blue-600/30 transition-all">
+                        Enter Competition (R50)
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <a href="#banking-details" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/60 rounded-2xl transition-all">
+                        View Capitec Details
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Phone Showcase Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-xs sm:max-w-sm">
+                    <!-- Glow effect -->
+                    <div class="absolute -inset-4 bg-blue-600/25 rounded-3xl blur-2xl"></div>
+                    
+                    <!-- Showcase Container -->
+                    <div class="relative bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 shadow-2xl">
+                        <!-- Stylized SVG Illustration of Samsung Galaxy A12 -->
+                        <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl p-6 flex items-center justify-center border border-slate-700/50 mb-5">
+                            <svg class="w-40 h-72 drop-shadow-2xl" viewBox="0 0 180 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Phone Body -->
+                                <rect x="10" y="10" width="160" height="320" rx="24" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+                                <!-- Screen -->
+                                <rect x="18" y="18" width="144" height="304" rx="18" fill="url(#screenGrad)"/>
+                                <!-- Infinity-V Notch -->
+                                <path d="M78 18C82 18 83 28 90 28C97 28 98 18 102 18" fill="#1e293b"/>
+                                <circle cx="90" cy="23" r="2.5" fill="#0f172a"/>
+                                <!-- Screen UI Preview Elements -->
+                                <text x="90" y="105" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="28">12:29</text>
+                                <text x="90" y="128" text-anchor="middle" fill="#bfdbfe" font-family="Inter, sans-serif" font-weight="500" font-size="11">Tue, 29 December</text>
+                                <!-- Badge on Screen -->
+                                <rect x="38" y="175" width="104" height="32" rx="10" fill="rgba(255,255,255,0.18)"/>
+                                <text x="90" y="196" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="11">GALAXY A12</text>
+                                <!-- Home Indicator -->
+                                <rect x="65" y="308" width="50" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+                                <!-- Side Buttons -->
+                                <rect x="170" y="75" width="3" height="40" rx="1.5" fill="#64748b"/>
+                                <rect x="170" y="130" width="3" height="24" rx="1.5" fill="#64748b"/>
+                                <defs>
+                                    <linearGradient id="screenGrad" x1="18" y1="18" x2="162" y2="322" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#1428a0"/>
+                                        <stop offset="0.55" stop-color="#2563eb"/>
+                                        <stop offset="1" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Quick Specs Pills -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold text-white">Samsung Galaxy A12 (Used)</span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Good Condition</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                                <div class="bg-slate-800/80 rounded-xl p-2 border border-slate-700/50">
+                                    <span class="block text-xs font-bold text-white">6.5"</span>
+                                    <span class="text-[10px] text-slate-400">HD+ Display</span>
+                                </div>
+                                <div class="bg-slate-800/80 rounded-xl p-2 border border-slate-700/50">
+                                    <span class="block text-xs font-bold text-white">48MP</span>
+                                    <span class="text-[10px] text-slate-400">Quad Camera</span>
+                                </div>
+                                <div class="bg-slate-800/80 rounded-xl p-2 border border-slate-700/50">
+                                    <span class="block text-xs font-bold text-white">5000mAh</span>
+                                    <span class="text-[10px] text-slate-400">Battery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
+
+        <!-- How to Enter Section (3 Clear Steps) -->
+        <section id="how-to-enter" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Simple & Transparent</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">How to Enter</h2>
+                <p class="text-slate-600 mt-2">Follow these 3 quick steps to secure your spot in the 29 December 2026 draw.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center mb-4 shadow-md shadow-blue-600/20">1</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pay R50 via Capitec</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Deposit <strong class="text-slate-900">R50 per entry</strong> into the official <strong class="text-slate-900">BABSERVICESZA</strong> Capitec account below. Use your <strong class="text-blue-600">Full Name / Phone Number</strong> as the payment reference.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center mb-4 shadow-md shadow-blue-600/20">2</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Complete Entry Form</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fill in your details in the registration form below, choose your number of entries, and optionally attach your <strong class="text-slate-900">Proof of Payment</strong> for faster verification.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center mb-4 shadow-md shadow-blue-600/20">3</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Verification & Live Draw</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Once your payment is verified, your entry is officially locked in. Tune in for the live winner draw on <strong class="text-slate-900">29 December 2026</strong>!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banking Details Card -->
+        <section id="banking-details" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-samsung-500 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-200 text-xs font-semibold">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            Official EFT / Capitec Pay Account
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Banking Details</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Please use your <strong class="text-white">Full Name</strong> or <strong class="text-white">Phone Number</strong> as your payment reference so we can quickly match your deposit.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-900/50 rounded-xl p-4 border border-white/10">
+                                <span class="block text-xs font-medium text-blue-200 uppercase tracking-wider">Bank Name</span>
+                                <span class="block text-lg font-bold text-white mt-0.5">Capitec</span>
+                            </div>
+                            <div class="bg-slate-900/50 rounded-xl p-4 border border-white/10">
+                                <span class="block text-xs font-medium text-blue-200 uppercase tracking-wider">Account Holder</span>
+                                <span class="block text-lg font-bold text-white mt-0.5">BABSERVICESZA</span>
+                            </div>
+                        </div>
+
+                        <!-- Account Number with One-Click Copy -->
+                        <div class="bg-slate-900/70 rounded-xl p-4 border border-blue-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-xs font-medium text-blue-200 uppercase tracking-wider">Account Number</span>
+                                <span id="account-number" class="block text-2xl sm:text-3xl font-extrabold tracking-widest text-white tabular-nums mt-0.5">2621873479</span>
+                            </div>
+                            <button type="button" id="copy-account-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-sm transition-all shadow-md whitespace-nowrap">
+                                <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                                </svg>
+                                <svg id="check-icon" class="w-4 h-4 hidden text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span id="copy-btn-text">Copy Number</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-blue-200/90 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4M12 8h.01"></path>
+                            </svg>
+                            Entry Fee: <strong>R50.00 per entry</strong>. Immediate EFT / Capitec Pay accepted.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Entry Registration Form -->
+        <section id="entry-form" class="scroll-mt-24">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Secure Your Spot</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Entry Registration Form</h2>
+                    <p class="text-slate-600 mt-2">Submit your details after making your R50 payment to register for the draw.</p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg">
+                    <form id="giveaway-form" class="space-y-6" novalidate>
+                        <!-- Full Name & Phone -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="e.g. Thabo Mokoena"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-800 mb-1.5">Phone / WhatsApp Number <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="e.g. 072 123 4567"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Email & Payment Reference -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all">
+                            </div>
+                            <div>
+                                <label for="paymentRef" class="block text-sm font-semibold text-slate-800 mb-1.5">Payment Reference Used <span class="text-red-500">*</span></label>
+                                <input type="text" id="paymentRef" name="paymentRef" required placeholder="Name or Phone used on EFT"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Number of Entries & Live Calculation -->
+                        <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex-1">
+                                <label for="entries" class="block text-sm font-bold text-slate-900 mb-1">Number of Entries (R50 each)</label>
+                                <select id="entries" name="entries"
+                                    class="w-full sm:w-48 px-4 py-2.5 rounded-xl border border-blue-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                    <option value="1">1 Entry</option>
+                                    <option value="2">2 Entries</option>
+                                    <option value="3">3 Entries</option>
+                                    <option value="4">4 Entries</option>
+                                    <option value="5">5 Entries</option>
+                                    <option value="10">10 Entries</option>
+                                </select>
+                            </div>
+                            <div class="text-left sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-blue-200">
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-blue-700">Total Amount Due</span>
+                                <span id="total-amount" class="block text-3xl font-extrabold text-samsung-500 tabular-nums">R50</span>
+                            </div>
+                        </div>
+
+                        <!-- Optional Proof of Payment Upload -->
+                        <div>
+                            <label for="popFile" class="block text-sm font-semibold text-slate-800 mb-1.5">Proof of Payment <span class="text-slate-400 font-normal">(Optional screenshot or PDF)</span></label>
+                            <label for="popFile" class="flex flex-col items-center justify-center w-full border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-2xl p-5 cursor-pointer transition-all text-center">
+                                <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                                <span id="file-label" class="text-sm font-medium text-slate-700">Click to upload Proof of Payment</span>
+                                <span class="text-xs text-slate-400 mt-1">PNG, JPG, or PDF up to 5MB</span>
+                                <input id="popFile" type="file" accept="image/*,.pdf" class="hidden">
+                            </label>
+                            <!-- Image Preview Container -->
+                            <div id="preview-container" class="hidden mt-3 p-3 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img id="image-preview" src="" alt="Proof of payment preview" class="w-12 h-12 object-cover rounded-lg border border-slate-300 hidden">
+                                    <div id="pdf-icon" class="w-12 h-12 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs hidden">PDF</div>
+                                    <span id="file-name" class="text-sm font-medium text-slate-700 truncate"></span>
+                                </div>
+                                <button type="button" id="remove-file" class="text-xs font-semibold text-red-600 hover:text-red-700 px-2 py-1 rounded-lg hover:bg-red-50">Remove</button>
+                            </div>
+                        </div>
+
+                        <!-- Error Message Banner -->
+                        <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 8v4M12 16h.01"></path>
+                            </svg>
+                            <span id="form-error-text">Please fill in all required fields.</span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+                            Register My Entry
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation Card (Shown after valid submission) -->
+                    <div id="confirmation-card" class="hidden text-center space-y-5 py-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+                            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900">Entry Submitted!</h3>
+                            <p class="text-slate-600 mt-1 text-sm sm:text-base">Your registration is currently <strong class="text-amber-600">pending payment verification</strong>.</p>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-md mx-auto text-left space-y-3">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Entry Reference ID</span>
+                                <span id="conf-ref-id" class="font-mono font-extrabold text-blue-600 text-base">BAB-000000</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Entrant Name</span>
+                                <span id="conf-name" class="font-semibold text-slate-900"></span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Entries Registered</span>
+                                <span id="conf-entries" class="font-semibold text-slate-900"></span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Total Due / Paid</span>
+                                <span id="conf-total" class="font-bold text-slate-900"></span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-500">Draw Date</span>
+                                <span class="font-semibold text-slate-900">29 December 2026</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                            Please save your Entry Reference ID above. If you have not yet completed your EFT deposit of <strong id="conf-total-inline" class="text-slate-700">R50</strong> to Capitec account <strong>2621873479</strong> (BABSERVICESZA), please do so before the draw closes.
+                        </p>
+
+                        <button type="button" id="new-entry-btn" class="inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all">
+                            Submit Another Entry
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms & Conditions Accordion -->
+        <section id="terms" class="scroll-mt-24 max-w-3xl mx-auto">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Terms & Conditions</h2>
+                <p class="text-sm text-slate-600 mt-1">Important information regarding eligibility, verification, and the draw.</p>
+            </div>
+
+            <div class="space-y-3">
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" open>
+                    <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+                        <span>1. Eligibility & Entry Fee</span>
+                        <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        This giveaway is open to residents of South Africa aged 18 years and older. Each valid entry costs <strong>R50.00</strong>. Participants may purchase multiple entries to increase their chances of winning.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+                        <span>2. Proof of Payment & Verification</span>
+                        <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Only entries whose deposits have cleared and been verified in the official Capitec account (<strong>2621873479</strong>, Account Holder: <strong>BABSERVICESZA</strong>) prior to the draw closing time will be entered into the random draw. Unpaid or unverifiable entries will be disqualified.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+                        <span>3. Draw Fairness & Winner Announcement</span>
+                        <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        The draw will take place on <strong>29 December 2026</strong>. One winner will be selected at random from all verified entries. The winner will be contacted directly via the Phone/WhatsApp number and Email Address provided during registration.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+                        <span>4. Prize Condition</span>
+                        <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        The prize is a <strong>used Samsung Galaxy A12</strong> in good working condition. The prize is non-transferable and cannot be exchanged for cash.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-bold text-white text-sm tracking-wide">BABSERVICESZA</p>
+                <p class="text-xs text-slate-500 mt-0.5">Used Samsung Galaxy A12 Giveaway &bull; Draw Date: 29 December 2026</p>
+            </div>
+            <p class="text-xs text-slate-500">&copy; 2026 BABSERVICESZA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Live Countdown Timer to December 29, 2026 23:59:59 SAST (UTC+2)
+            const drawDate = new Date('2026-12-29T23:59:59+02:00').getTime();
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = drawDate - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. One-Click Copy Account Number (iFrame-safe using execCommand)
+            const copyBtn = document.getElementById('copy-account-btn');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            const copyIcon = document.getElementById('copy-icon');
+            const checkIcon = document.getElementById('check-icon');
+            const accountNumber = '2621873479';
+
+            copyBtn.addEventListener('click', function () {
+                const tempInput = document.createElement('input');
+                tempInput.value = accountNumber;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+                document.body.removeChild(tempInput);
+
+                // Visual confirmation
+                copyBtnText.textContent = 'Copied!';
+                copyIcon.classList.add('hidden');
+                checkIcon.classList.remove('hidden');
+                copyBtn.classList.remove('bg-blue-600', 'hover:bg-blue-500');
+                copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+
+                setTimeout(function () {
+                    copyBtnText.textContent = 'Copy Number';
+                    copyIcon.classList.remove('hidden');
+                    checkIcon.classList.add('hidden');
+                    copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                    copyBtn.classList.add('bg-blue-600', 'hover:bg-blue-500');
+                }, 2200);
+            });
+
+            // 3. Dynamic Entry Total Calculator
+            const entriesSelect = document.getElementById('entries');
+            const totalAmountEl = document.getElementById('total-amount');
+            const ENTRY_PRICE = 50;
+
+            entriesSelect.addEventListener('change', function () {
+                const count = parseInt(entriesSelect.value, 10) || 1;
+                totalAmountEl.textContent = 'R' + (count * ENTRY_PRICE);
+            });
+
+            // 4. Optional Proof of Payment Upload Preview
+            const popFileInput = document.getElementById('popFile');
+            const previewContainer = document.getElementById('preview-container');
+            const imagePreview = document.getElementById('image-preview');
+            const pdfIcon = document.getElementById('pdf-icon');
+            const fileNameEl = document.getElementById('file-name');
+            const fileLabel = document.getElementById('file-label');
+            const removeFileBtn = document.getElementById('remove-file');
+
+            popFileInput.addEventListener('change', function () {
+                const file = popFileInput.files[0];
+                if (!file) return;
+
+                fileNameEl.textContent = file.name;
+                fileLabel.textContent = 'Change selected file';
+                previewContainer.classList.remove('hidden');
+
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                        pdfIcon.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.classList.add('hidden');
+                    pdfIcon.classList.remove('hidden');
+                }
+            });
+
+            removeFileBtn.addEventListener('click', function () {
+                popFileInput.value = '';
+                previewContainer.classList.add('hidden');
+                imagePreview.src = '';
+                fileLabel.textContent = 'Click to upload Proof of Payment';
+            });
+
+            // 5. Form Validation & Confirmation Card
+            const form = document.getElementById('giveaway-form');
+            const formError = document.getElementById('form-error');
+            const formErrorText = document.getElementById('form-error-text');
+            const confirmationCard = document.getElementById('confirmation-card');
+            const newEntryBtn = document.getElementById('new-entry-btn');
+
+            function generateReferenceId() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let code = '';
+                for (let i = 0; i < 6; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return 'BAB-' + code;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                formError.classList.add('hidden');
+
+                const fullName = document.getElementById('fullName').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const paymentRef = document.getElementById('paymentRef').value.trim();
+                const entries = parseInt(entriesSelect.value, 10) || 1;
+                const total = entries * ENTRY_PRICE;
+
+                if (!fullName || !phone || !email || !paymentRef) {
+                    formErrorText.textContent = 'Please complete all required fields marked with *.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    formErrorText.textContent = 'Please enter a valid email address.';
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                // Populate confirmation details
+                document.getElementById('conf-ref-id').textContent = generateReferenceId();
+                document.getElementById('conf-name').textContent = fullName;
+                document.getElementById('conf-entries').textContent = entries + (entries === 1 ? ' Entry' : ' Entries');
+                document.getElementById('conf-total').textContent = 'R' + total;
+                document.getElementById('conf-total-inline').textContent = 'R' + total;
+
+                // Toggle views
+                form.classList.add('hidden');
+                confirmationCard.classList.remove('hidden');
+                confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            newEntryBtn.addEventListener('click', function () {
+                form.reset();
+                totalAmountEl.textContent = 'R50';
+                popFileInput.value = '';
+                previewContainer.classList.add('hidden');
+                fileLabel.textContent = 'Click to upload Proof of Payment';
+                confirmationCard.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+        })();
+    </script>
+</body>
+</html>
